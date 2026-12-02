@@ -53,7 +53,7 @@ public class SagaUseOutboxReplicaSetTests(MongoReplicaSetFixture fixture)
     private async Task<RunningBus> StartBusAsync(string? applicationName)
     {
         var bus = await RunningBus.StartAsync(
-            new MongoUrlBuilder(fixture.ConnectionString) { ApplicationName = applicationName }.ToString(),
+            MongoConnectionStrings.WithApplicationName(fixture.ConnectionString, applicationName),
             opt =>
             {
                 opt.Outbox.Enabled = true;

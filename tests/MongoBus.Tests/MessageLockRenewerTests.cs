@@ -235,7 +235,7 @@ public class MessageLockRenewerTests(MongoDbFixture fixture)
     private static string NewDatabaseName() => "lock_renewer_" + Guid.NewGuid().ToString("N");
 
     private IMongoCollection<InboxMessage> InboxIn(string databaseName, string? applicationName = null) =>
-        new MongoClient(new MongoUrlBuilder(fixture.ConnectionString) { ApplicationName = applicationName }.ToString())
+        new MongoClient(MongoConnectionStrings.WithApplicationName(fixture.ConnectionString, applicationName))
             .GetDatabase(databaseName)
             .GetCollection<InboxMessage>(MongoBusConstants.InboxCollectionName);
 

@@ -90,7 +90,7 @@ public class TransactionalPublishTests(MongoReplicaSetFixture fixture)
         services.AddLogging();
         services.AddMongoBus(opt =>
         {
-            opt.ConnectionString = new MongoUrlBuilder(fixture.ConnectionString) { ApplicationName = applicationName }.ToString();
+            opt.ConnectionString = MongoConnectionStrings.WithApplicationName(fixture.ConnectionString, applicationName);
             opt.DatabaseName = "transactional_publish_" + Guid.NewGuid().ToString("N");
             opt.Outbox.Enabled = true;
         });
