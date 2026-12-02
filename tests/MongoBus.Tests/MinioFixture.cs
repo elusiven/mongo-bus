@@ -13,7 +13,7 @@ public class MinioFixture : IAsyncLifetime
     // MinIO's own images on Docker Hub and Quay are no longer publicly pullable, so this uses
     // Bitnami's archived build of the same release. Its entrypoint is a setup script, so minio is
     // started directly, as root because the image's default user cannot write the module's /data.
-    private readonly MinioContainer _container = new MinioBuilder("bitnamilegacy/minio:2023.1.31")
+    private readonly MinioContainer _container = new MinioBuilder("bitnamilegacy/minio:2023.1.31@sha256:e2c08c6211b358cbdb20c2e97fb234fb1e08077b485aef2065bfa80b9d6d42e7")
         .WithEntrypoint("minio")
         .WithCreateParameterModifier(parameters => parameters.User = "root")
         .Build();
