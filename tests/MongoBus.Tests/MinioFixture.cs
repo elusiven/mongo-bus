@@ -10,8 +10,12 @@ public class MinioFixture : IAsyncLifetime
 {
     // Deliberately an older release without AWS flexible-checksum support, standing in for
     // S3-compatible stores that reject the checksums AWS SDK v4 sends by default.
-    // Pulled from Quay because MinIO no longer publishes the minio/minio repository on Docker Hub.
-    private readonly MinioContainer _container = new MinioBuilder("quay.io/minio/minio:RELEASE.2023-01-31T02-24-19Z")
+    // MinIO's own images on Docker Hub and Quay are no longer publicly pullable, so this uses
+    // Bitnami's archived build of the same release. Its entrypoint is a setup script, so minio is
+    // started directly, as root because the image's default user cannot write the module's /data.
+    private readonly MinioContainer _container = new MinioBuilder("bitnamilegacy/minio:2023.1.31@sha256:e2c08c6211b358cbdb20c2e97fb234fb1e08077b485aef2065bfa80b9d6d42e7")
+        .WithEntrypoint("minio")
+        .WithCreateParameterModifier(parameters => parameters.User = "root")
         .Build();
 
     public string ServiceUrl => _container.GetConnectionString();

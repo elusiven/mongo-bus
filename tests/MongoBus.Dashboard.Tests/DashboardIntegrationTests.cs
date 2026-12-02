@@ -19,6 +19,7 @@ public class DashboardIntegrationTests(MongoDbFixture fixture)
     public async Task Dashboard_Ui_ShouldBeAccessible_WhenPolicyDisabled()
     {
         var builder = WebApplication.CreateBuilder();
+        builder.WebHost.UseUrls("http://127.0.0.1:0");
         builder.Services.AddRouting();
         builder.Services.AddMongoBus(opt => {
             opt.ConnectionString = fixture.ConnectionString;
@@ -55,6 +56,7 @@ public class DashboardIntegrationTests(MongoDbFixture fixture)
     public async Task Dashboard_Api_ShouldBeAccessible_WhenPolicyDisabled()
     {
         var builder = WebApplication.CreateBuilder();
+        builder.WebHost.UseUrls("http://127.0.0.1:0");
         builder.Services.AddRouting();
         builder.Services.AddMongoBus(opt => {
             opt.ConnectionString = fixture.ConnectionString;
@@ -83,6 +85,7 @@ public class DashboardIntegrationTests(MongoDbFixture fixture)
     public async Task Dashboard_SagaApi_ShouldBeAccessible_WhenPolicyDisabled()
     {
         var builder = WebApplication.CreateBuilder();
+        builder.WebHost.UseUrls("http://127.0.0.1:0");
         builder.Services.AddRouting();
         builder.Services.AddMongoBus(opt => {
             opt.ConnectionString = fixture.ConnectionString;
@@ -111,6 +114,7 @@ public class DashboardIntegrationTests(MongoDbFixture fixture)
     public async Task Dashboard_DefaultPolicy_RejectsWithoutScope()
     {
         var builder = WebApplication.CreateBuilder();
+        builder.WebHost.UseUrls("http://127.0.0.1:0");
         builder.Environment.EnvironmentName = "Production"; // Ensure not Development
         builder.Services.AddRouting();
         builder.Services.AddAuthentication("Test")
@@ -149,6 +153,7 @@ public class DashboardIntegrationTests(MongoDbFixture fixture)
     public async Task Dashboard_DisabledPolicy_ForDevelopment()
     {
         var builder = WebApplication.CreateBuilder();
+        builder.WebHost.UseUrls("http://127.0.0.1:0");
         builder.Services.AddRouting();
         builder.Services.AddMongoBus(opt => {
             opt.ConnectionString = fixture.ConnectionString;
@@ -178,6 +183,7 @@ public class DashboardIntegrationTests(MongoDbFixture fixture)
     public async Task Dashboard_CustomPolicy_RejectsWithoutClaim()
     {
         var builder = WebApplication.CreateBuilder();
+        builder.WebHost.UseUrls("http://127.0.0.1:0");
         builder.Environment.EnvironmentName = "Production";
         builder.Services.AddRouting();
         builder.Services.AddAuthentication("Test")
@@ -217,6 +223,7 @@ public class DashboardIntegrationTests(MongoDbFixture fixture)
     public void MapMongoBusDashboard_Throws_WhenAddMongoBusDashboardNotCalled()
     {
         var builder = WebApplication.CreateBuilder();
+        builder.WebHost.UseUrls("http://127.0.0.1:0");
         builder.Services.AddRouting();
         builder.Services.AddMongoBus(opt => {
             opt.ConnectionString = fixture.ConnectionString;
@@ -237,6 +244,7 @@ public class DashboardIntegrationTests(MongoDbFixture fixture)
     public async Task Dashboard_NullPolicy_DashboardIsOpen()
     {
         var builder = WebApplication.CreateBuilder();
+        builder.WebHost.UseUrls("http://127.0.0.1:0");
         builder.Environment.EnvironmentName = "Production";
         builder.Services.AddRouting();
         builder.Services.AddMongoBus(opt => {

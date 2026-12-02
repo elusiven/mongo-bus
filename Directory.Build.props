@@ -1,0 +1,10 @@
+<Project>
+  <!-- Each target framework pulls the matching Microsoft.Extensions / ASP.NET Core package line so .NET 10 (LTS)
+       builds are not forced onto 11.x packages. Shared by src and tests so both use the same versions. -->
+  <PropertyGroup Condition="'$(TargetFramework)' == 'net10.0'">
+    <MicrosoftExtensionsVersion>10.0.15</MicrosoftExtensionsVersion>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(TargetFramework)' == 'net11.0'">
+    <MicrosoftExtensionsVersion>11.0.0</MicrosoftExtensionsVersion>
+  </PropertyGroup>
+</Project>

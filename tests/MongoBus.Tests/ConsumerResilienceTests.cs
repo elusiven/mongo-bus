@@ -110,7 +110,7 @@ public class ConsumerResilienceTests(MongoDbFixture fixture)
     private static string NewApplicationName() => "resilience-" + Guid.NewGuid().ToString("N");
 
     private string ConnectionStringFor(string applicationName) =>
-        new MongoUrlBuilder(fixture.ConnectionString) { ApplicationName = applicationName }.ToString();
+        MongoConnectionStrings.WithApplicationName(fixture.ConnectionString, applicationName);
 
     private static async Task WaitUntilAsync(Func<Task<bool>> condition, string because)
     {
